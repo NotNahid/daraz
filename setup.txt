@@ -1,0 +1,33 @@
+# ================================
+# DARAZ SELENIUM SETUP (ALL-IN-ONE)
+# ================================
+
+# 1. Update system
+sudo apt update && sudo apt upgrade -y
+
+# 2. Install required system packages
+sudo apt install -y python3 python3-pip unzip wget
+
+# 3. Install Google Chrome
+wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+sudo apt install -y ./google-chrome-stable_current_amd64.deb
+
+# 4. Upgrade pip
+pip3 install --upgrade pip
+
+# 5. Install Python libraries
+pip3 install pandas selenium webdriver-manager
+
+# 6. Verify installation
+python3 - << 'EOF'
+import pandas
+import selenium
+from webdriver_manager.chrome import ChromeDriverManager
+import subprocess
+
+print("✅ Python Packages OK")
+print("Chrome Version:")
+subprocess.run(["google-chrome", "--version"])
+print("ChromeDriver Path:")
+print(ChromeDriverManager().install())
+EOF
